@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Ruang Books Ilham: temukan buku pilihan dan review untuk memperluas perspektif.">
+  <title>Ruang Books Ilham | Temukan bacaanmu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">RB</span><span>RUANG BOOKS <b>ILHAM</b></span></a>
+    <nav><a href="#kategori">Kategori</a><a href="#pilihan">Pilihan buku</a><a href="#tentang">Tentang</a></nav>
+    <a class="header-link" href="admin.html">Admin ↗</a>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">RUANG KECIL UNTUK IDE BESAR</p>
+        <h1>Temukan buku.<br><em>Temukan perspektif baru.</em></h1>
+        <p class="hero-desc">Jelajahi bacaan pilihan tentang keuangan, psikologi, pengembangan diri, dan banyak hal yang membuat kita melihat dunia dengan cara berbeda.</p>
+        <a class="button button-dark" href="#pilihan">Jelajahi buku <span>↗</span></a>
+        <p class="hero-note">Kurasi bacaan oleh Ruang Books Ilham</p>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi tumpukan buku">
+        <div class="sun-disc"></div><div class="book book-one"><span>THE<br>PSYCHOLOGY<br>OF MONEY</span></div>
+        <div class="book book-two"><span>ATOMIC<br>HABITS</span></div><div class="book book-three"><span>THINK<br>AGAIN</span></div>
+        <div class="plant">✳</div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="kategori">
+      <div class="section-heading"><div><p class="eyebrow">JELAJAHI BERDASARKAN TOPIK</p><h2>Apa yang ingin kamu pelajari?</h2></div></div>
+      <div class="category-grid" id="categoryGrid">
+        <button class="category-card active" data-category="Semua"><span>✳</span><b>Semua buku</b><small>Lihat seluruh koleksi</small></button>
+        <button class="category-card" data-category="Keuangan"><span>◒</span><b>Keuangan</b><small>Uang & keputusan finansial</small></button>
+        <button class="category-card" data-category="Psikologi"><span>◎</span><b>Psikologi</b><small>Pikiran & perilaku manusia</small></button>
+        <button class="category-card" data-category="Pengembangan Diri"><span>↗</span><b>Pengembangan diri</b><small>Kebiasaan & pertumbuhan</small></button>
+        <button class="category-card" data-category="Filosofi"><span>◇</span><b>Filosofi</b><small>Hidup & cara berpikir</small></button>
+        <button class="category-card" data-category="Bisnis"><span>▤</span><b>Bisnis</b><small>Strategi & kewirausahaan</small></button>
+        <button class="category-card" data-category="Komunikasi"><span>⌁</span><b>Komunikasi</b><small>Relasi & percakapan</small></button>
+      </div>
+    </section>
+
+    <section class="wrap section books-section" id="pilihan">
+      <div class="section-heading books-heading">
+        <div><p class="eyebrow">DARI RAK PILIHAN</p><h2>Buku untuk dibawa pulang.</h2><p class="muted">Baca ulasannya, temukan yang cocok dengan kebutuhanmu.</p></div>
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari judul atau penulis..." aria-label="Cari buku"></label>
+      </div>
+      <div class="filter-line"><span id="resultCount">Memuat koleksi...</span><button id="clearFilter" class="text-button" hidden>Hapus filter ×</button></div>
+      <div class="book-grid" id="bookGrid"><div class="empty-state">Sedang menyiapkan rak buku...</div></div>
+      <div class="empty-state" id="emptyState" hidden>Belum ada buku pada kategori atau pencarian ini.</div>
+    </section>
+
+    <section class="quote-band">
+      <div class="wrap quote-inner"><p class="eyebrow">SEBUAH PENGINGAT</p><h2>“Buku tidak selalu memberi jawaban. Kadang, ia membantu kita mengajukan pertanyaan yang lebih baik.”</h2><span>RUANG BOOKS ILHAM</span></div>
+    </section>
+
+    <section class="wrap about-section" id="tentang">
+      <div><p class="eyebrow">TENTANG RUANG INI</p><h2>Bukan sekadar daftar buku.</h2></div>
+      <p>Ruang Books Ilham adalah tempat menemukan bacaan berdasarkan hal yang ingin kamu pahami. Setiap buku dipilih untuk membuka sudut pandang, memberi bahan renungan, atau membantu memulai perubahan kecil.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="#"><span class="brand-mark">RB</span><span>RUANG BOOKS <b>ILHAM</b></span></a><p>Temukan bacaan. Perluas perspektif.</p><small>Beberapa tautan produk dapat berupa tautan affiliate. Jika kamu membeli melalui tautan tersebut, pengelola dapat menerima komisi tanpa biaya tambahan untukmu.</small></div></footer>
+
+  <dialog id="bookDialog" class="book-dialog"><button class="dialog-close" id="closeDialog" aria-label="Tutup">×</button><div id="dialogContent"></div></dialog>
+</body>
+</html>

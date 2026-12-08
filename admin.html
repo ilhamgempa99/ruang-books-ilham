@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2"><title>Dashboard | Ruang Books Ilham</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script defer src="admin.js"></script>
+</head>
+<body class="admin-body">
+  <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">RB</span><span>RUANG BOOKS <b>ILHAM</b></span></a><a class="header-link" href="index.html">Lihat website ↗</a></header>
+  <main class="admin-wrap">
+    <section id="setupNotice" class="notice" hidden><b>Konfigurasi belum selesai.</b><p>Isi URL dan anon key Supabase di file <code>config.js</code>, lalu jalankan SQL pada file <code>supabase-setup.sql</code>. Panduan lengkap ada di README.</p></section>
+    <section id="authPanel" class="auth-card">
+      <p class="eyebrow">AREA PENGELOLA</p><h1>Dashboard admin</h1><p class="muted">Masuk untuk mengelola koleksi Ruang Books Ilham.</p>
+      <form id="loginForm" class="stack-form"><label>Email admin<input id="email" type="email" autocomplete="username" required placeholder="email yang didaftarkan"></label><label>Password<input id="password" type="password" autocomplete="current-password" required placeholder="Password"></label><button class="button button-dark" type="submit">Masuk ke dashboard</button><p class="form-message" id="authMessage"></p></form>
+      <p class="tiny muted">Akun admin dibuat melalui Supabase Authentication. Pendaftaran publik tidak disediakan di halaman ini.</p>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="dashboard-top"><div><p class="eyebrow">RUANG BOOKS ILHAM</p><h1>Kelola koleksi.</h1><p class="muted" id="signedInAs"></p></div><button class="button button-outline" id="logoutBtn">Keluar</button></div>
+      <div class="dashboard-stats"><div><small>Total buku</small><strong id="totalBooks">0</strong></div><div><small>Ditampilkan</small><strong id="publishedBooks">0</strong></div></div>
+      <div class="admin-columns">
+        <section class="panel">
+          <div class="panel-heading"><h2 id="formTitle">Tambah buku baru</h2><button class="text-button" id="resetForm" type="button">Kosongkan</button></div>
+          <form id="bookForm" class="stack-form">
+            <input id="bookId" type="hidden">
+            <label>Judul buku *<input id="title" required maxlength="120" placeholder="Contoh: Atomic Habits"></label>
+            <div class="two-fields"><label>Penulis<input id="author" maxlength="100" placeholder="Nama penulis"></label><label>Kategori *<select id="category" required><option value="">Pilih kategori</option><option>Keuangan</option><option>Psikologi</option><option>Pengembangan Diri</option><option>Filosofi</option><option>Bisnis</option><option>Komunikasi</option><option>Lainnya</option></select></label></div>
+            <label>Cover buku<input id="coverFile" type="file" accept="image/png,image/jpeg,image/webp"><small class="field-help">JPG, PNG, atau WebP. Maksimal 3 MB. Boleh kosong jika memakai URL cover.</small></label>
+            <label>Atau URL cover<input id="coverUrl" type="url" placeholder="https://..."></label>
+            <label>Deskripsi singkat<textarea id="description" rows="3" maxlength="350" placeholder="Buku ini membahas..."></textarea></label>
+            <label>Review / pendapatmu<textarea id="review" rows="5" placeholder="Apa hal menarik dari buku ini? Siapa yang cocok membacanya?"></textarea></label>
+            <label>Link produk TikTok Shop *<input id="affiliateUrl" type="url" required placeholder="https://..."></label>
+            <div class="two-fields"><label>Status<select id="published"><option value="true">Tampilkan di website</option><option value="false">Simpan sebagai draft</option></select></label><label>Urutan tampil<input id="sortOrder" type="number" value="0"></label></div>
+            <button class="button button-dark" id="saveBtn" type="submit">Simpan buku</button><p class="form-message" id="formMessage"></p>
+          </form>
+        </section>
+        <section class="panel collection-panel"><div class="panel-heading"><h2>Daftar buku</h2><button class="text-button" id="refreshBtn" type="button">Muat ulang ↻</button></div><div id="adminBookList" class="admin-book-list"><p class="muted">Memuat data...</p></div></section>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><small>Dashboard privat • Ruang Books Ilham</small></div></footer>
+</body>
+</html>
