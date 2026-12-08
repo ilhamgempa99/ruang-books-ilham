@@ -21,10 +21,11 @@
     shown.forEach(b => {
       const cover = safeUrl(b.cover_url);
       const card = document.createElement("article"); card.className = "book-card";
-      card.innerHTML = `<div class="cover-wrap">${cover ? `<img loading="lazy" src="${esc(cover)}" alt="Cover ${esc(b.title)}">` : `<div class="cover-placeholder">${esc(b.title)}</div>`}</div>
-        <span class="book-category">${esc(b.category)}</span><h3>${esc(b.title)}</h3><p class="book-author">${esc(b.author || "Penulis tidak dicantumkan")}</p>
-        <div class="card-actions"><button class="review-link" type="button">Baca review ↗</button><a class="buy-link" href="${esc(safeUrl(b.affiliate_url))}" target="_blank" rel="noopener noreferrer">Lihat produk ↗</a></div>`;
-      card.querySelector(".review-link").addEventListener("click", () => openReview(b));
+      card.innerHTML = `<button class="cover-trigger" type="button" aria-label="Lihat detail ${esc(b.title)}"><div class="cover-wrap">${cover ? `<img loading="lazy" src="${esc(cover)}" alt="Cover ${esc(b.title)}">` : `<div class="cover-placeholder">${esc(b.title)}</div>`}</div></button>
+        <span class="book-category">${esc(b.category)}</span><h3>${esc(b.title)}</h3><p class="book-author">${esc(b.author || "Penulis tidak dicantumkan")}</p>`;
+      card.querySelector(".cover-trigger").addEventListener("click", () => openReview(b));
+      card.querySelector("h3").addEventListener("click", () => openReview(b));
+      card.querySelector("h3").classList.add("book-title-trigger");
       grid.appendChild(card);
     });
   }
@@ -32,20 +33,25 @@
     const cover = safeUrl(b.cover_url);
     dialogContent.innerHTML = `<div class="dialog-layout">${cover ? `<img class="dialog-cover" src="${esc(cover)}" alt="Cover ${esc(b.title)}">` : `<div class="dialog-cover cover-placeholder">${esc(b.title)}</div>`}
       <div><span class="book-category">${esc(b.category)}</span><h2>${esc(b.title)}</h2><p class="book-author">${esc(b.author || "")}</p>
-      <p>${esc(b.description || "Belum ada deskripsi untuk buku ini.")}</p><h3>Catatan & review</h3><p class="dialog-review">${esc(b.review || "Review buku ini akan segera ditambahkan.")}</p>
-      <a class="button button-dark" href="${esc(safeUrl(b.affiliate_url))}" target="_blank" rel="noopener noreferrer">Lihat buku di TikTok Shop ↗</a></div></div>`;
+      <h3>Deskripsi buku</h3><p>${esc(b.description || "Belum ada deskripsi untuk buku ini.")}</p><h3>Review Ilham</h3><p class="dialog-review">${esc(b.review || "Review buku ini akan segera ditambahkan.")}</p>
+      <a class="button button-dark dialog-buy" href="${esc(safeUrl(b.affiliate_url) || "#")}" ${safeUrl(b.affiliate_url) ? 'target="_blank" rel="noopener noreferrer"' : 'aria-disabled="true"'}>Lihat produk di TikTok Shop ↗</a></div></div>`;
     dialog.showModal();
   }
   document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
   search.addEventListener("input", render);
-  document.getElementById("clearFilter").addEventListener("click", () => { activeCategory="Semua"; search.value=""; document.querySelectorAll(".category-card").forEach(x=>x.classList.toggle("active",x.dataset.category==="Semua")); render(); });
-  document.getElementById("categoryGrid").addEventListener("click", e => { const btn=e.target.closest("[data-category]"); if(!btn)return; activeCategory=btn.dataset.category; document.querySelectorAll(".category-card").forEach(x=>x.classList.toggle("active",x===btn)); render(); });
+  document.getElementById("clearFilter").addEventListener("click", () => { activeCategory="Semua"; search.value=""; renderCategories(); render(); });
+  document.getElementById("categoryGrid").addEventListener("click", e => { const btn=e.target.closest("[data-category]"); if(!btn)return; activeCategory=btn.dataset.category; renderCategories(); render(); });
+  function renderCategories() {
+    const categories = [...new Set(books.filter(b => b.published).map(b => b.category).filter(Boolean))].sort((a,b) => a.localeCompare(b, "id"));
+    const items = [{name:"Semua", icon:"✳", desc:"Lihat seluruh koleksi"}, ...categories.map(name => ({name, icon:"◇", desc:"Jelajahi genre ini"}))];
+    document.getElementById("categoryGrid").innerHTML = items.map(item => `<button class="category-card ${activeCategory === item.name ? "active" : ""}" data-category="${esc(item.name)}"><span>${item.icon}</span><b>${esc(item.name === "Semua" ? "Semua buku" : item.name)}</b><small>${esc(item.desc)}</small></button>`).join("");
+  }
   async function load() {
-    if (!client) { count.textContent = "Koleksi contoh"; books = demoBooks; render(); return; }
+    if (!client) { count.textContent = "Koleksi contoh"; books = demoBooks; renderCategories(); render(); return; }
     const {data,error}=await client.from("books").select("*").eq("published",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
     if(error){grid.innerHTML=`<div class="empty-state">Koleksi belum dapat dimuat. Silakan coba beberapa saat lagi.</div>`;count.textContent="";return;}
-    books=data||[]; render();
+    books=data||[]; renderCategories(); render();
   }
   const demoBooks = [
     {id:"demo1",title:"The Psychology of Money",author:"Morgan Housel",category:"Keuangan",description:"Tentang bagaimana perilaku dan emosi membentuk keputusan finansial.",review:"Buku ini mengajak pembaca melihat bahwa keputusan uang tidak selalu soal angka. Pengalaman, kesabaran, dan cara seseorang memandang risiko ikut menentukan hasilnya.",affiliate_url:"",cover_url:"",published:true},
